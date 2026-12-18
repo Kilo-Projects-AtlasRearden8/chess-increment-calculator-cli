@@ -9,7 +9,7 @@ input (non-positive moves, negative time/increment).
 
 Files:
 - `idea.md` - product idea and verdict (VERDICT: BUILD)
-- `chess_clock.py` - pure standard-library calculation logic
+- `chess_clock.py` - pure standard-library calculation logic with clean formatting
 - `cli.py` - argparse command-line interface
 - `test_chess_clock.py` - 10 pytest tests covering standard, zero-increment,
   zero-total, fractional, bullet, and invalid-input edge cases
@@ -26,8 +26,8 @@ python3 cli.py --total 90 --increment 30 --moves 40
 Example output:
 
 ```
-Total time: 90.0 minutes
-Increment: 30.0 seconds per move
+Total time: 90 minutes
+Increment: 30 seconds per move
 Moves per session: 40
 Total clock time: 110:00
 Average time per move: 2:45
@@ -43,6 +43,8 @@ python3 cli.py --total 90 --increment 30 --moves 40 --json
 
 - `python3 -m pytest test_chess_clock.py -v` -> 10 passed, 0 failed
 - Manual CLI runs verified for standard, blitz, bullet, JSON, and error paths
+- Clean number formatting (no trailing .0 for whole numbers)
+- README example output corrected to match actual CLI output
 - No external dependencies; Python 3.13 standard library only
 - Offline test run confirmed (no network required)
 

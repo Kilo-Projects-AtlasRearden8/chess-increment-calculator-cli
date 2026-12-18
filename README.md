@@ -1,8 +1,8 @@
 # chess-clock
 
-A tiny, offline CLI for computing chess time controls: total time, increment
-per move, and moves per session. Built for tournament players who today reach
-for a phone calculator between rounds.
+A tiny, offline CLI for computing chess time controls. Tournament players
+today reach for a phone calculator between rounds—this tool gives you the
+answer in one command.
 
 Published by Asdale Dynamics, LLC.
 
@@ -17,11 +17,11 @@ python3 cli.py --total 90 --increment 30 --moves 40
 Output:
 
 ```
-Total time: 90.0 minutes
-Increment: 30.0 seconds per move
+Total time: 90 minutes
+Increment: 30 seconds per move
 Moves per session: 40
-Total clock time: 60:00
-Average time per move: 1:30
+Total clock time: 110:00
+Average time per move: 2:45
 ```
 
 Other common time controls:
@@ -40,7 +40,7 @@ python3 cli.py --total 90 --increment 10 --moves 40
 python3 cli.py --total 90 --increment 30 --moves 40 --json
 ```
 
-Invalid input is rejected with an error message:
+Invalid input is rejected with a clear error message:
 
 ```bash
 python3 cli.py --total 90 --increment 30 --moves 0

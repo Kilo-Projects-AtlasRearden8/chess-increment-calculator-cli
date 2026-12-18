@@ -47,13 +47,20 @@ def compute_time_control(total_minutes, increment_seconds, moves):
 def format_time_control(result):
     """Render a computed time control as human-readable text."""
     lines = [
-        f"Total time: {result['total_minutes']} minutes",
-        f"Increment: {result['increment_seconds']} seconds per move",
+        f"Total time: {_format_number(result['total_minutes'])} minutes",
+        f"Increment: {_format_number(result['increment_seconds'])} seconds per move",
         f"Moves per session: {result['moves']}",
         f"Total clock time: {_mmss(result['total_clock_seconds'])}",
         f"Average time per move: {_mmss(result['average_seconds_per_move'])}",
     ]
     return "\n".join(lines)
+
+
+def _format_number(value):
+    """Show whole numbers without a trailing .0."""
+    if float(value).is_integer():
+        return str(int(float(value)))
+    return str(value)
 
 
 def _mmss(seconds):
